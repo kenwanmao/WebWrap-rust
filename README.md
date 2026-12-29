@@ -5,6 +5,9 @@ WebWrap-rust 是一个面向 Windows 的网页打包器，可将本地网页目�
 > 技术栈：Rust、Tauri 2、原生 HTML/CSS/JavaScript  
 > 支持平台：Windows 10/11
 
+![Uploading image.png…]()
+
+
 ## 功能
 
 - 将本地网页目录、单个 HTML 文件或 HTTP/HTTPS 网址打包为 exe。
