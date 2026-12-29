@@ -1,0 +1,6 @@
+{
+  "identifier": "default",
+  "description": "WebWrap 默认能力：核心 API（事件/窗口基础）",
+  "windows": ["packer", "app"],
+  "permissions": ["core:default"]
+}

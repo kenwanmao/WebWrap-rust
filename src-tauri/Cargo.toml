@@ -1,0 +1,28 @@
+[package]
+name = "webwrap-rust"
+version = "2026.12.21"
+description = "WebWrap — 网页打包器（Rust + Tauri）"
+edition = "2021"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+png = "0.18"
+zip = { version = "2.4", default-features = false, features = ["deflate"] }
+chacha20poly1305 = "0.11"
+sha2 = "0.10"
+base64 = "0.22"
+rand = "0.9"
+dirs = "7"
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"

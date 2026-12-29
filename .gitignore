@@ -1,0 +1,13 @@
+# Rust build artifacts
+**/target/
+
+# Tauri generated schemas
+/src-tauri/gen/schemas/
+
+# Local temporary files and backups
+/.temp/
+*.tmp
+*.temp
+
+# Packaged application binaries
+/*.exe

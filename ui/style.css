@@ -1,0 +1,167 @@
+:root {
+  --bg: #f6f7f9;
+  --card: #ffffff;
+  --text: #1e293b;
+  --muted: #64748b;
+  --line: #e2e8f0;
+  --accent: #0d9488;
+  --accent-weak: rgba(13, 148, 136, 0.12);
+  --danger: #b91c1c;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body { height: 100%; }
+
+body {
+  font: 14px/1.6 "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  overflow: hidden;
+}
+
+.app { display: flex; height: 100vh; }
+
+/* ---------- sidebar ---------- */
+.side {
+  width: 190px;
+  flex: none;
+  background: var(--card);
+  border-right: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  padding: 16px 10px;
+}
+
+.side-brand { display: flex; align-items: center; gap: 8px; padding: 4px 8px 14px; color: var(--accent); }
+.side-title { font-weight: 700; font-size: 16px; color: var(--text); letter-spacing: 0.5px; }
+
+.side-menu { display: flex; flex-direction: column; gap: 2px; flex: 1; }
+
+.nav-item {
+  display: flex; align-items: center; gap: 8px;
+  padding: 9px 10px; border: 0; background: transparent;
+  border-radius: 8px; font-size: 13.5px; color: var(--muted);
+  cursor: pointer; text-align: left;
+}
+.nav-item svg { flex: none; }
+.nav-item:hover { background: var(--accent-weak); color: var(--text); }
+.nav-item.is-active { background: var(--accent-weak); color: var(--accent); font-weight: 600; }
+
+.side-foot { padding-top: 10px; border-top: 1px solid var(--line); }
+.about-link { border: 0; background: transparent; color: var(--muted); font-size: 12.5px; cursor: pointer; padding: 6px 8px; width: 100%; text-align: left; }
+.about-link:hover { color: var(--accent); }
+
+/* ---------- content（单页滚动，侧栏锚点跳转） ---------- */
+.content { flex: 1; overflow-y: auto; padding: 28px 34px 48px; scroll-behavior: smooth; }
+
+.sec { max-width: 680px; scroll-margin-top: 10px; }
+.sec + .sec { margin-top: 36px; }
+
+.sec h2 {
+  font-size: 17px; margin-bottom: 18px;
+  display: flex; align-items: center; gap: 8px;
+}
+.sec h2 svg { color: var(--accent); opacity: 0.85; flex: none; }
+
+.tabs { display: flex; gap: 8px; margin-bottom: 16px; }
+.tab {
+  padding: 7px 16px; border-radius: 999px; border: 1px solid var(--line);
+  background: var(--card); color: var(--muted); font-size: 13px; cursor: pointer;
+}
+.tab.is-active { background: var(--accent-weak); border-color: var(--accent); color: var(--accent); font-weight: 600; }
+
+.panel.hidden, .hidden { display: none !important; }
+
+.field { display: block; margin-bottom: 14px; }
+.label { display: block; font-size: 12.5px; color: var(--muted); margin-bottom: 6px; }
+
+input[type="text"], input[type="number"], select {
+  width: 100%; padding: 9px 12px; border: 1px solid var(--line); border-radius: 8px;
+  font-size: 13.5px; color: var(--text); background: var(--card); outline: none;
+}
+input:focus, select:focus { border-color: var(--accent); }
+input[readonly] { color: var(--muted); background: #fbfcfd; }
+
+.row { display: flex; gap: 8px; align-items: center; }
+.row input { flex: 1; min-width: 0; }
+
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+.check { display: flex; align-items: center; gap: 8px; margin: 6px 0 10px; cursor: pointer; font-size: 13.5px; }
+.check input { accent-color: var(--accent); width: 15px; height: 15px; }
+.check-row { display: flex; flex-wrap: wrap; align-items: center; column-gap: 24px; }
+
+.hint { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+/* ---------- buttons ---------- */
+.btn {
+  padding: 8px 14px; border-radius: 8px; border: 1px solid var(--line);
+  background: var(--card); color: var(--text); font-size: 13px; cursor: pointer;
+  white-space: nowrap;
+}
+.btn:hover { border-color: var(--accent); color: var(--accent); }
+.btn.primary {
+  background: var(--accent); border-color: var(--accent); color: #fff;
+  font-weight: 600; padding: 10px 22px; margin-top: 8px;
+}
+.btn.primary:hover { opacity: 0.92; color: #fff; }
+.btn.primary:disabled { opacity: 0.55; cursor: not-allowed; }
+
+/* 图标 / 启动图预览缩略图 */
+.thumb {
+  width: 38px; height: 38px; flex: none;
+  display: flex; align-items: center; justify-content: center;
+  border: 1px solid var(--line); border-radius: 8px;
+  background: #fbfcfd; color: #94a3b8; overflow: hidden;
+}
+.thumb img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.thumb.has-img { border-color: var(--accent); }
+
+.btn.icon-clear { padding: 8px 11px; font-size: 15px; line-height: 1; color: var(--muted); }
+
+/* ---------- progress ---------- */
+.progress { height: 6px; background: var(--line); border-radius: 999px; margin-top: 16px; overflow: hidden; }
+.bar { height: 100%; width: 0%; background: var(--accent); border-radius: 999px; transition: width 0.25s; }
+
+.status { font-size: 12.5px; color: var(--muted); margin-top: 10px; min-height: 18px; }
+.status.ok { color: var(--accent); }
+.status.err { color: var(--danger); }
+
+/* ---------- about ---------- */
+.about-mask {
+  position: fixed; inset: 0; background: rgba(15, 23, 42, 0.35);
+  display: flex; align-items: center; justify-content: center; z-index: 50;
+}
+.about {
+  width: 380px; background: var(--card); border-radius: 12px; padding: 22px 24px;
+  box-shadow: 0 10px 40px rgba(15, 23, 42, 0.18);
+}
+.about h3 { margin-bottom: 10px; }
+.about p { font-size: 13px; margin-bottom: 8px; }
+.about .btn { margin-top: 10px; }
+
+/* ---------- toast ---------- */
+.toast {
+  position: fixed; right: 20px; bottom: 20px; z-index: 60;
+  background: var(--text); color: #fff; font-size: 13px;
+  padding: 10px 16px; border-radius: 10px; max-width: 420px;
+  box-shadow: 0 6px 24px rgba(15, 23, 42, 0.25);
+}
+.toast.err { background: var(--danger); }
+
+/* ---------- drag & drop 遮罩 ---------- */
+.drop-mask {
+  position: fixed; inset: 10px; z-index: 55;
+  display: flex; align-items: center; justify-content: center;
+  border: 2px dashed var(--accent); border-radius: 14px;
+  background: rgba(13, 148, 136, 0.08);
+  pointer-events: none;
+}
+.drop-inner {
+  display: flex; align-items: center; gap: 10px;
+  background: var(--card); border: 1px solid var(--line);
+  border-radius: 12px; padding: 16px 22px;
+  color: var(--accent); font-size: 14px; font-weight: 600;
+  box-shadow: 0 8px 30px rgba(15, 23, 42, 0.12);
+}
